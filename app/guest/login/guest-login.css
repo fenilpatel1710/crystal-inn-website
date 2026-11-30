@@ -23,3 +23,70 @@
 .ci-guest-pending{border:1px solid #d1e0ed;background:#f4f8fd;padding:21px;margin:18px 0 25px}
 .ci-guest-pending p{line-height:1.8;color:#5b7490;font-size:14px}
 @media(max-width:600px){.ci-guest-header{padding:12px 17px}.ci-guest-brand span{display:none}.ci-guest-card{padding:22px}.ci-guest-wrap{padding-top:40px}}
+
+
+/* Public guest login — Crystal Inn satin-depth identity; no admin styling changes. */
+.ci-guest-login{
+ font-family:'Manrope','Segoe UI',Arial,sans-serif;
+ min-height:100vh;color:#173550;
+ background:
+ radial-gradient(ellipse 70% 60% at 91% 0%,#d7bc9361,transparent 75%),
+ linear-gradient(135deg,#f5eada,#fffdf8 48%,#ece1d0);
+}
+.ci-guest-login .ci-guest-header{
+ background:linear-gradient(110deg,#fffefa,#f4eddf);
+ border-bottom:1px solid #ddc8aa;box-shadow:0 10px 29px #0d294318;
+}
+.ci-guest-login .ci-guest-header a{font:800 12px 'Manrope',sans-serif;color:#142f4d}
+.ci-guest-login .ci-guest-brand{letter-spacing:.14em}
+.ci-guest-login .ci-guest-wrap{max-width:760px;padding-top:65px}
+.ci-guest-login .ci-guest-eyebrow{font:800 11px 'Manrope',sans-serif;letter-spacing:.2em;color:#8a673d}
+.ci-guest-login .ci-guest-wrap h1{
+ font:500 clamp(63px,8vw,96px)/.93 'Cormorant Garamond',Georgia,serif;
+ letter-spacing:-.028em;color:#102d4c;margin:23px 0;
+}
+.ci-guest-login .ci-guest-lead{font-size:15px;line-height:1.9;color:#526b7d;max-width:640px}
+.ci-guest-login .ci-guest-card{
+ border:1px solid #d1b489;border-radius:18px;padding:clamp(24px,4vw,43px);
+ background:linear-gradient(140deg,#fffefa,#f4e9d8 85%);
+ box-shadow:inset 0 2px #fff,0 9px 0 -5px #c8ae86,0 25px 54px #0d27432c;
+}
+.ci-guest-login .ci-guest-card h2{font:600 42px/1 'Cormorant Garamond',Georgia,serif;color:#112d4a}
+.ci-guest-login .ci-guest-card label{
+ font:800 11px 'Manrope',sans-serif;color:#3d5368;letter-spacing:.07em;
+}
+.ci-guest-login .ci-guest-card :is(input,select){
+ background:#fffefa;border:1px solid #dacbb5;border-radius:9px;
+ box-shadow:inset 0 2px 4px #12304c13,0 4px 12px #12304c0a;
+ padding:15px 14px;color:#122f4d;font:600 14px 'Manrope',sans-serif;
+}
+.ci-guest-login .ci-guest-card :is(input,select):focus{
+ border-color:#040aff;outline:3px solid #040aff20;
+}
+.ci-guest-login .ci-guest-card button:not(.ci-guest-secondary){
+ background:linear-gradient(155deg,#272bff,#040aff 59%,#0206bc);
+ border:1px solid #3d40ff;border-bottom:3px solid #02068b;
+ border-radius:9px;
+ box-shadow:inset 0 1px #ccccff,0 5px 0 #02068c,0 13px 22px #060b8538;
+ font:800 13px 'Manrope',sans-serif;
+ transition:transform .2s,box-shadow .2s;
+}
+.ci-guest-login .ci-guest-card button:not(.ci-guest-secondary):not(:disabled):hover{
+ transform:translateY(-3px);
+ box-shadow:inset 0 1px #fff,0 8px 0 #02068c,0 18px 26px #060b8555;
+}
+.ci-guest-login .ci-guest-card button:active:not(:disabled){transform:translateY(1px)}
+.ci-guest-login .ci-guest-card .ci-guest-secondary{
+ background:linear-gradient(#fffefb,#f1e5d4);color:#193851;
+ border:1px solid #cba976;box-shadow:0 4px 10px #122c401a;
+ font:800 12px 'Manrope',sans-serif;
+}
+.ci-guest-login .ci-guest-selected{
+ background:#eee8d9;border-left:3px solid #040aff;
+ color:#36536c;border-radius:5px;
+}
+.ci-guest-login .ci-guest-pending{background:#f4ebdd;border-color:#e0cbaa;border-radius:10px}
+.ci-guest-login :where(a,button,input,select):focus-visible{outline:3px solid #040aff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+ .ci-guest-login *, .ci-guest-login *::before,.ci-guest-login *::after{transition:none!important;animation:none!important}
+}

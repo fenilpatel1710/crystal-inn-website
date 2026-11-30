@@ -1,6 +1,8 @@
 'use client';
 import {useEffect,useState,FormEvent} from 'react';
 import '../home-redesign.css';
+import '../hospitality-premium.css';
+import '../luxury-depth.css';
 type Hotel={id:string;display_name:string;city:string;region:string};
 export default function Contact(){
  const [hotels,setHotels]=useState<Hotel[]>([]),[hotelId,setHotelId]=useState(''),[name,setName]=useState(''),[email,setEmail]=useState(''),
@@ -13,7 +15,7 @@ export default function Contact(){
  setReceipt(d.id);setPending(d.notification!=='sent');setMessage('');setSubject('');
  }catch(err){setError(err instanceof Error?err.message:'Could not submit inquiry')}finally{setBusy(false)}
  }
- return <main className="ci-site" style={{minHeight:'100vh'}}><header className="ci-header"><div className="ci-shell ci-navbar"><a className="ci-brand" href="/"><img src="/crystal-inn-logo.svg" width="50" height="50" alt="Crystal Inn"/><span>CRYSTAL INN<small>HOTELS & STAYS</small></span></a><a className="ci-nav-cta" href="/request-stay">Request a stay</a></div></header>
+ return <main className="ci-site ci-form-route ci-contact-route" style={{minHeight:'100vh'}}><header className="ci-header"><div className="ci-shell ci-navbar"><a className="ci-brand" href="/"><img src="/crystal-inn-logo.svg" width="50" height="50" alt="Crystal Inn"/><span>CRYSTAL INN<small>HOTELS & STAYS</small></span></a><a className="ci-nav-cta" href="/request-stay">Request a stay</a></div></header>
  <section className="ci-shell ci-inner" style={{maxWidth:780,paddingTop:60,paddingBottom:100}}><p className="ci-eyebrow">GUEST SERVICES</p><h1>Contact Crystal Inn</h1><p>Send an inquiry to Crystal Inn guest services or select a hotel to contact that property's team. Messages are saved in our secure guest inquiry inbox. For reservations, select Request a Stay instead.</p>
  {receipt?<div role="status" style={{padding:20,background:'#eaf4ff',borderRadius:8}}><h2>Your inquiry has been received.</h2><p>Reference: {receipt}</p>{pending&&<p>Your message is saved, but email notification is not confirmed. For urgent inquiries, contact your selected hotel directly.</p>}<a href="/">Return to homepage</a></div>:<form onSubmit={submit} style={{display:'grid',gap:16,maxWidth:650}}>
  <label>Hotel (optional)<select value={hotelId} onChange={e=>setHotelId(e.target.value)}><option value="">General inquiry — Crystal Inn network</option>{hotels.map(h=><option key={h.id} value={h.id}>{h.display_name} — {h.city}, {h.region}</option>)}</select></label>

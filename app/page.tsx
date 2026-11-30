@@ -2,6 +2,7 @@
 import {useState,FormEvent,useEffect} from 'react';
 import './home-redesign.css';
 import './hospitality-premium.css';
+import './luxury-depth.css';
 import HotelDirectory from '../components/HotelDirectory';
 import {HotelCurtainLink} from '../components/HotelCurtainTransition';
 
@@ -37,6 +38,7 @@ function RewardsCard(){return <div className="ci-loyalty-card"><div className="c
 export default function Home(){
  const [page,setPage]=useState<Page>('home');
  const [selectedHotel,setSelectedHotel]=useState('');
+ const [bookingHotel,setBookingHotel]=useState('');
  const [featured,setFeatured]=useState<{id:string;slug:string;display_name:string;city:string;region:string;description:string|null;featured_image_url:string|null}[]>([]);
  const [heroPhotos,setHeroPhotos]=useState<{id:string;caption:string;url:string}[]>([]);
  const [heroIndex,setHeroIndex]=useState(0);
@@ -78,7 +80,14 @@ export default function Home(){
  };
  const heroPhoto=heroPhotos[heroIndex];
  const change=(p:Page)=>{setPage(p);setMobile(false);setMessage('');window.scrollTo({top:0,behavior:'smooth'})};
- const submitStay=(e:FormEvent<HTMLFormElement>)=>{e.preventDefault();if(!checkIn||!checkOut||checkOut<=checkIn){setMessage('Choose a checkout date after your arrival date.');return;}const p=new URLSearchParams({checkIn,checkOut,guests});window.location.href='/request-stay?'+p.toString()};
+ const submitStay=(e:FormEvent<HTMLFormElement>)=>{
+  e.preventDefault();
+  if(!hotelOptions.some(h=>h.slug===bookingHotel)){setMessage('Select your Crystal Inn hotel.');return;}
+  if(!checkIn||!checkOut||checkOut<=checkIn){setMessage('Select a departure date after your arrival date.');return;}
+  setMessage('');
+  const params=new URLSearchParams({hotel:bookingHotel,checkIn,checkOut,guests});
+  window.location.href='/request-stay?'+params.toString();
+ };
 const navItems:[Page,string][]=[['home','Home'],['rooms','Our Hotels'],['rewards','Rewards'],['reviews','Guest Reviews']];
  return <div className="ci-site">
   <div className="ci-utility"><div className="ci-shell"><span><Icon name="map" size={15}/> A place to stay in Houston</span><a href="/contact"><Icon name="phone" size={15}/> Get in touch</a></div></div>
@@ -89,7 +98,7 @@ const navItems:[Page,string][]=[['home','Home'],['rooms','Our Hotels'],['rewards
      <div className="ci-hero-copy">
       <p className="ci-hero-overline"><span aria-hidden="true" className="ci-hero-overline-rule"/> CRYSTAL INN · HOUSTON, TEXAS</p>
       <h1>Come in.<br/><em>Get comfortable.</em></h1>
-      <p className="ci-hero-description">A familiar welcome, a comfortable room, and a place that feels easy to come back to. Find the Crystal Inn that fits your trip.</p>
+      <p className="ci-hero-description">Thoughtfully kept rooms, friendly service, and an easy place to call your own while you’re in Houston.</p>
       <div className="ci-hero-actions">
        <a className="ci-btn ci-btn-white ci-hero-primary" href="#find-hotels">Explore our hotels <Icon name="arrow" size={20}/></a>
        <a className="ci-hero-text-link" href="/request-stay">Plan a stay <Icon name="arrow" size={17}/></a>
@@ -107,15 +116,45 @@ const navItems:[Page,string][]=[['home','Home'],['rooms','Our Hotels'],['rewards
      </figure>
     </div>
    </section>
-   <div className="ci-shell ci-booking-wrap"><div className="ci-booking-topline"><span><Icon name="calendar" size={15}/> PLAN YOUR STAY</span><span>Dates first. The rest is easy.</span></div><form className="ci-booking-widget" onSubmit={submitStay}><div className="ci-booking-title"><span className="ci-icon-tile"><Icon name="calendar" size={23}/></span><div><strong>Let’s get you settled.</strong><small>Select dates to begin</small></div></div><label><span>CHECK-IN</span><input aria-label="Check-in date" type="date" required value={checkIn} onChange={e=>setCheckIn(e.target.value)}/></label><label><span>CHECK-OUT</span><input aria-label="Check-out date" type="date" required min={checkIn} value={checkOut} onChange={e=>setCheckOut(e.target.value)}/></label><label><span>GUESTS</span><select aria-label="Number of guests" value={guests} onChange={e=>setGuests(e.target.value)}>{[1,2,3,4,5,6,7,8].map(x=><option key={x} value={x}>{x} {x===1?'guest':'guests'}</option>)}</select></label><button className="ci-btn ci-btn-blue" type="submit">Continue <Icon name="arrow" size={18}/></button></form>{message&&<p className="ci-inline-notice" role="alert">{message}</p>}</div>
+   <section className="ci-shell ci-booking-wrap" aria-labelledby="ci-booking-heading">
+    <div className="ci-booking-topline">
+     <h2 id="ci-booking-heading"><Icon name="calendar" size={20}/> Plan Your Stay</h2>
+     <span className="ci-booking-status">REQUEST A STAY · HOTEL CONFIRMATION REQUIRED</span>
+    </div>
+    <form className="ci-booking-widget ci-booking-elevated" onSubmit={submitStay}>
+     <label className="ci-booking-field ci-booking-hotel"><span>HOTEL</span>
+      <select aria-label="Choose your hotel" value={bookingHotel} required onChange={e=>{setBookingHotel(e.target.value);setMessage('')}}>
+       <option value="">Choose a Crystal Inn hotel</option>
+       {hotelOptions.map(h=><option key={h.id} value={h.slug}>{h.display_name} — {h.city}, {h.region}</option>)}
+      </select>
+     </label>
+     <label className="ci-booking-field"><span>CHECK-IN</span>
+      <input aria-label="Arrival date" type="date" required value={checkIn}
+       onChange={e=>{setCheckIn(e.target.value);if(checkOut&&checkOut<=e.target.value)setCheckOut('');setMessage('')}}/>
+     </label>
+     <label className="ci-booking-field"><span>CHECK-OUT</span>
+      <input aria-label="Departure date" type="date" required min={checkIn} value={checkOut}
+       onChange={e=>{setCheckOut(e.target.value);setMessage('')}}/>
+     </label>
+     <label className="ci-booking-field ci-booking-guests"><span>GUESTS</span>
+      <select aria-label="Number of guests" value={guests} onChange={e=>setGuests(e.target.value)}>
+       {[1,2,3,4,5,6,7,8].map(x=><option key={x} value={x}>{x} {x===1?'guest':'guests'}</option>)}
+      </select>
+     </label>
+     <button className="ci-btn ci-btn-blue ci-booking-submit" type="submit">
+      <span>Continue to Stay Request</span><Icon name="arrow" size={19}/>
+     </button>
+    </form>
+    {message&&<p className="ci-inline-notice" role="alert">{message}</p>}
+   </section>
    <HotelDirectory/>
-   <section className="ci-section ci-experience-section"><div className="ci-shell"><div className="ci-section-label"><span>02</span> THE GOOD STUFF <span className="ci-section-rule"/></div><div className="ci-section-head"><div><p className="ci-eyebrow">EVERYDAY COMFORT</p><h2>Settle in. Stay a while.</h2></div><p>A comfortable room, the everyday essentials, and a welcoming place to come back to. See each hotel for its amenities.</p></div><div className="ci-amenities">{amenities.map(([ico,title,desc])=><article className="ci-amenity" key={title}><span className="ci-amenity-icon"><Icon name={ico} size={26}/></span><h3>{title}</h3><p>{desc}</p></article>)}</div><div className="ci-feature-banner"><span className="ci-feature-banner-icon"><Icon name="spark" size={27}/></span><div><strong>It's the little things.</strong><p>The basics done well, with room to unwind.</p></div><a href="/request-stay">Plan your visit <Icon name="arrow" size={19}/></a></div></div></section>
+   <section className="ci-section ci-experience-section"><div className="ci-shell"><div className="ci-section-label"><span>02</span> THE GOOD STUFF <span className="ci-section-rule"/></div><div className="ci-section-head"><div><p className="ci-eyebrow">EVERYDAY COMFORT</p><h2>Settle in. Stay a while.</h2></div><p>A comfortable room, the everyday essentials, and a welcoming place to come back to. See each hotel for its amenities.</p></div><div className="ci-amenities">{amenities.map(([ico,title,desc])=><article className="ci-amenity" key={title}><span className="ci-amenity-icon"><Icon name={ico} size={26}/></span><h3>{title}</h3><p>{desc}</p></article>)}</div><div className="ci-feature-banner"><span className="ci-feature-banner-icon"><Icon name="spark" size={27}/></span><div><strong>The comforts that matter.</strong><p>Explore essentials and amenities at your selected Crystal Inn.</p></div><a href="/request-stay">Plan your visit <Icon name="arrow" size={19}/></a></div></div></section>
    <section className="ci-section ci-rooms-section ci-featured-hotels" id="featured-hotels" aria-labelledby="featured-hotels-title">
     <div className="ci-shell">
      <div className="ci-section-label"><span>03</span> FEATURED HOTELS <span className="ci-section-rule"/></div>
      <div className="ci-section-head">
       <div><p className="ci-eyebrow">SELECTED CRYSTAL INN STAYS</p><h2 id="featured-hotels-title">Featured Hotels</h2></div>
-      <p>A closer look at properties we're highlighting. To search every location, use <a className="ci-featured-directory-link" href="#find-hotels">Find a Hotel</a> above.</p>
+      <p>Selected properties worth a closer look. Looking for every location? Use <a className="ci-featured-directory-link" href="#find-hotels">Find a Hotel</a> above.</p>
      </div>
      {featured.length?<div className={featured.length===1?'ci-featured-grid ci-featured-single':'ci-featured-grid'}>
       {featured.map(h=><article className="ci-hotel-card ci-featured-hotel-card" key={h.id}>
@@ -138,8 +177,8 @@ const navItems:[Page,string][]=[['home','Home'],['rooms','Our Hotels'],['rewards
      </div>}
     </div>
    </section>
-   <section className="ci-section ci-rewards-section"><div className="ci-shell"><div className="ci-section-label"><span>04</span> LOYALTY REWARDS <span className="ci-section-rule"/></div><div className="ci-rewards-feature"><div className="ci-rewards-copy"><p className="ci-eyebrow ci-on-dark">CRYSTAL INN REWARDS</p><h2>Good stays have their perks.</h2><p>Stay with us again and enjoy rewards at participating locations. Check your hotel's program before booking.</p><button className="ci-btn ci-btn-white" onClick={()=>change('rewards')}>Explore rewards <Icon name="arrow" size={18}/></button></div><RewardsCard/></div></div></section>
-   <section className="ci-contact-section"><div className="ci-shell"><div className="ci-section-label"><span>05</span> HERE TO HELP <span className="ci-section-rule"/></div><div className="ci-bottom-grid"><article><div className="ci-bottom-symbol"><Icon name="map" size={26}/></div><p className="ci-eyebrow">ALL LOCATIONS</p><h3>Find us around Houston.</h3><p>See where we're located and pick the hotel that works for your plans.</p><div className="ci-location-links">{hotelOptions.map(h=><HotelCurtainLink key={h.id} href={'/hotels/'+encodeURIComponent(h.slug)}>{h.display_name} · {h.city}, {h.region} <Icon name="arrow" size={15}/></HotelCurtainLink>)}</div></article><article><div className="ci-bottom-symbol"><Icon name="gift" size={26}/></div><p className="ci-eyebrow">GET IN TOUCH</p><h3>Need a hand?</h3><p>Have a question about your stay? Get in touch and we'll help you find the right place to ask.</p><a href="mailto:frontdesk@crystalinnstay.com">frontdesk@crystalinnstay.com <Icon name="arrow" size={17}/></a></article></div></div></section>
+   <section className="ci-section ci-rewards-section"><div className="ci-shell"><div className="ci-section-label"><span>04</span> LOYALTY REWARDS <span className="ci-section-rule"/></div><div className="ci-rewards-feature"><div className="ci-rewards-copy"><p className="ci-eyebrow ci-on-dark">CRYSTAL INN REWARDS</p><h2>Every stay has its rewards.</h2><p>Stay with us again and enjoy rewards at participating locations. Check your hotel's program before booking.</p><button className="ci-btn ci-btn-white" onClick={()=>change('rewards')}>Explore rewards <Icon name="arrow" size={18}/></button></div><RewardsCard/></div></div></section>
+   <section className="ci-contact-section"><div className="ci-shell"><div className="ci-section-label"><span>05</span> HERE TO HELP <span className="ci-section-rule"/></div><div className="ci-bottom-grid"><article><div className="ci-bottom-symbol"><Icon name="map" size={26}/></div><p className="ci-eyebrow">ALL LOCATIONS</p><h3>Find us around Houston.</h3><p>See where we're located and pick the hotel that works for your plans.</p><div className="ci-location-links">{hotelOptions.map(h=><HotelCurtainLink key={h.id} href={'/hotels/'+encodeURIComponent(h.slug)}>{h.display_name} · {h.city}, {h.region} <Icon name="arrow" size={15}/></HotelCurtainLink>)}</div></article><article><div className="ci-bottom-symbol"><Icon name="gift" size={26}/></div><p className="ci-eyebrow">GET IN TOUCH</p><h3>We’re here to help.</h3><p>Have a question about your stay? Get in touch and we'll help you find the right place to ask.</p><a href="mailto:frontdesk@crystalinnstay.com">frontdesk@crystalinnstay.com <Icon name="arrow" size={17}/></a></article></div></div></section>
   </>}
   {page==='rooms'&&<main className="ci-shell ci-inner"><p className="ci-eyebrow">OUR LOCATIONS</p><h1>Find the right Crystal Inn.</h1><p className="ci-inner-sub">Choose a property to see its room descriptions, photos and available booking options.</p><HotelDirectory compact/></main>}
   {page==='rewards'&&<main className="ci-shell ci-inner"><p className="ci-eyebrow">CRYSTAL INN REWARDS</p><h1>Rewards at participating hotels.</h1><p className="ci-inner-sub">Not every Crystal Inn location participates in rewards. Confirm the participating hotel before earning or redeeming points.</p>
