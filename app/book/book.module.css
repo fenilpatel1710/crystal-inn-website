@@ -2,3 +2,63 @@
 
 .guestNotice{border:1px solid #c7d8ef;background:#eff5fc;border-radius:6px;padding:12px 14px;color:#254969;font-size:13px;line-height:1.65;margin:0}
 .guestNotice a{font-weight:700;color:#164ec1}
+
+
+/* Crystal Inn: luxury satin-depth reservation request, scoped to this route. */
+.page{
+ font-family:'Manrope','Segoe UI',Arial,sans-serif;
+ background:radial-gradient(ellipse at 15% 5%,#d6bc9566,transparent 48%),
+ linear-gradient(135deg,#f4e7d4,#fffaf1 58%,#ece1d0);color:#102c49;
+}
+.header{
+ background:linear-gradient(105deg,#fffcf6,#f1e7d7);
+ border-bottom:1px solid #d8c1a0;
+ box-shadow:0 9px 28px #09213a19;
+}
+.brand{color:#102747;font:800 17px 'Manrope',sans-serif}
+.brand small{font-family:'Manrope',sans-serif}
+.back,.link{font:800 12px 'Manrope',sans-serif;color:#040aff}
+.kicker{font:800 11px 'Manrope',sans-serif;color:#936f3d;letter-spacing:.17em}
+.intro h1{
+ font:500 clamp(60px,6.7vw,94px)/.96 'Cormorant Garamond',Georgia,serif;
+ color:#102d4b;letter-spacing:-.025em;
+}
+.intro>p:not(.kicker){font:500 15px/1.85 'Manrope',sans-serif;color:#5b6f80}
+.warning{
+ border-left:4px solid #bd9360;border-radius:9px;
+ background:linear-gradient(100deg,#f8ead2,#fffbf5);
+ box-shadow:inset 0 1px #fff,0 7px 16px #10274710;
+ font:500 13px/1.65 'Manrope',sans-serif;color:#435a6c;
+}
+.card{
+ background:linear-gradient(145deg,#fffefb,#f5ecdf);
+ border:1px solid #d9be94;border-radius:18px;
+ box-shadow:inset 0 2px #fff,0 10px 0 -5px #c8b18c,0 25px 54px #0d27432c;
+ gap:20px;
+}
+.card h2{font:600 34px/1.05 'Cormorant Garamond',Georgia,serif;color:#163655}
+.card label{font:800 11px/1.5 'Manrope',sans-serif;color:#3a5369;letter-spacing:.05em}
+.card :is(input,select,textarea){
+ padding:15px;border-radius:9px;
+ border:1px solid #d8cab4;
+ box-shadow:inset 0 2px 4px #0e29400c,0 4px 12px #0e29400e;
+ background:#fffefa;color:#173654;
+ font:650 14px 'Manrope',sans-serif;
+}
+.card :is(input,select,textarea):focus{outline:3px solid #040aff22;border-color:#040aff}
+.button{
+ background:linear-gradient(140deg,#2b30ff,#040aff 57%,#0206bd);
+ border:1px solid #494aff;border-bottom:3px solid #020692;
+ border-radius:9px;color:white;
+ padding:16px 22px;font:800 13px 'Manrope',sans-serif;
+ box-shadow:inset 0 1px #c6c6ff,0 5px 0 #02068b,0 15px 25px #0d12824d;
+ transition:transform .2s,box-shadow .2s;
+}
+.button:not(:disabled):hover{
+ transform:translateY(-3px);
+ box-shadow:inset 0 1px #eee,0 8px 0 #02068b,0 20px 27px #0d12825c;
+}
+.button:not(:disabled):active{transform:translateY(2px);box-shadow:inset 0 3px 9px #03075d,0 1px 0 #02068b}
+.guestNotice{border:1px solid #ceb992;background:#f4eada;border-radius:9px;color:#314f6b}
+.disclaimer,.fine{font-family:'Manrope',sans-serif}
+@media(prefers-reduced-motion:reduce){.button{transition:none!important}}
