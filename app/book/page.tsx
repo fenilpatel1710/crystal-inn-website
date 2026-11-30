@@ -1,6 +1,7 @@
 'use client';
 import {FormEvent, useState, useEffect, useRef} from 'react';
 import styles from './book.module.css';
+import '../luxury-depth.css';
 
 type GuestSession={
  authenticated:boolean;hotelId?:string;hotelName?:string;phone?:string;
@@ -67,7 +68,7 @@ export default function BookPage(){
    }catch(err){setError(err instanceof Error?err.message:'Unable to submit request.');}
    finally{setLoading(false);}
  }
- return <main className={styles.page}>
+ return <main className={styles.page+" ci-book-page"}>
    <header className={styles.header}><a href="/" className={styles.brand}><img src="/crystal-inn-logo.svg" alt="" width="40" height="40"/><span>CRYSTAL INN <small>NORTHWEST 290 · HOUSTON</small></span></a><a href="/" className={styles.back}>← Back to website</a></header>
    <div className={styles.wrap}>
      <section className={styles.intro}><p className={styles.kicker}>RESERVATIONS</p><h1>Request your stay.</h1><p>Tell us when you would like to visit. Our front desk will check availability and contact you to confirm your room and rate.</p><div className={styles.warning}><strong>Request only — not a confirmed reservation.</strong> No room is held, no payment is collected, and availability is not guaranteed until the hotel contacts you.</div></section>
